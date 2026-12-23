@@ -1,0 +1,17 @@
+body {
+    background-image: url("background.png");
+    background-size: 1400px 750px;
+    background-repeat: no-repeat;
+
+}
+.petal {
+    position:absolute;
+    width:30px;
+    height:45px;
+    top:40%;
+    left:40%;
+    background-color:pink;
+    border-radius:50% 0 50% 0;    
+}
+
+

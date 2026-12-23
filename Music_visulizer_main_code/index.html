@@ -8,10 +8,10 @@
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
-
+    <canvas id="canvas" width="1400" height="650"></canvas>
+    <div id="spawnbox" style="position: relative; top: -800px; left: 150px; width: 600px; height: 200px; border:0px solid #ccc;"></div>
     <script>
-        const file = document.getElementById("file"); // file uploader
+        const box = document.getElementById("spawnbox");
         const audio = document.getElementById("audio"); // you play audio through this
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
@@ -41,6 +41,32 @@
 
             audioCtx.resume();
         };
+        function spawnCircle(){
+            const size=30;
+            const circle=document.createElement("div");
+            circle.style.position="absolute";
+            circle.classList.add("circle");
+            circle.style.width= "25px";
+            circle.style.height= "40px";
+            circle.style.borderRadius= "50%";
+            circle.style.backgroundColor= "#ff758f";
+            x_pos=Math.random() * 600;
+            let y_pos=Math.random() * 200;
+            circle.style.left=x_pos+"px";
+            circle.style.top=y_pos+"px";
+            box.appendChild(circle);
+            function fall(){
+                y_pos+=Math.round(Math.random() * 5);
+                circle.style.top=y_pos+"px";
+                if (y_pos>620){
+                    box.removeChild(circle);
+                    return;
+                }
+                requestAnimationFrame(fall);
+            }
+            requestAnimationFrame(fall);
+        }
+
         function draw() { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
 
@@ -59,8 +85,9 @@
                     height
                 ); // create one bar!
             }
-        requestAnimationFrame(draw);
+            requestAnimationFrame(draw);
         }
+        setInterval(spawnCircle, 250); // spawn a circle every second
     </script>
 </body>
 </html>
