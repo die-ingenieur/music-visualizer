@@ -14,7 +14,7 @@
         <input type="file" id="file" accept="audio/*">
     </select>
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="1400" height="475"></canvas>
+    <canvas id="canvas" width="1400" height="605"></canvas>
     <div id="spawnbox" style="position: relative; top: -450px; left: 150px; width: 600px; height: 200px; border:0px solid #ccc;"></div>
 
     <script>
@@ -71,9 +71,16 @@
             circle.style.left=x_pos+"px";
             circle.style.top=y_pos+"px";
             box.appendChild(circle);
+            let speed=1;
+            let multiplier=1;
+            let opacity=1;
             function fall(){
-                y_pos+=Math.round(Math.random() * 5);
+                multiplier+=1;
+                speed+=0.01*multiplier;
+                y_pos+=speed;
                 circle.style.top=y_pos+"px";
+                opacity-=0.0005*multiplier;
+                circle.style.opacity=opacity;
                 if (y_pos>620){
                     box.removeChild(circle);
                     return;
