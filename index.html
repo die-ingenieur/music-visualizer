@@ -6,7 +6,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
+    <label>Choose song:</label>
+    <select id="audioSelect">
+        <option value="">Select an audio file</option>
+        <option value="Celestial-bodie(instrumental-version)-.wav">Celestial-bodie(instrumental-version)-.wav</option>
+        <input type="file" id="file" accept="audio/*">
+    </select>
     <audio id="audio" controls></audio>
     <canvas id="canvas" width="1400" height="475"></canvas>
     <div id="spawnbox" style="position: relative; top: -450px; left: 150px; width: 600px; height: 200px; border:0px solid #ccc;"></div>
@@ -14,11 +19,20 @@
     <script>
         const box = document.getElementById("spawnbox");
         const audio = document.getElementById("audio"); // you play audio through this
+        const file = document.getElementById("file");
+        const audioSelect = document.getElementById("audioSelect");
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+        let uploadedAudioUrl;
+        
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
-                audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+            audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+        };
+
+        audioSelect.onchange = () => {
+            if (!audioSelect.value) return;
+            audio.src = audioSelect.value;
         };
         let audioCtx; // lets us interact with the browser's audio
         let analyzer; // the audio analyzer!
