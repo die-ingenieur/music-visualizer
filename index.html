@@ -87,8 +87,17 @@
                 ); // create one bar!
             }
             requestAnimationFrame(draw);
+            circleSpawn();
         }
-        setInterval(spawnCircle, 250); // spawn a circle every second
+        function circleSpawn(){
+         for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+             if (data[i] > 230) { // if the frequency is above a certain threshold
+                 spawnCircle();
+                 break;
+                   // spawn a circle
+             }
+         }
+        }
     </script>
 </body>
 </html>
